@@ -72,6 +72,9 @@ public:
     void attachConnection(DashioMQTT *_mqttConnection);
     String getDeviceID();
     int getSignalStrength();
+    // The time from the LTE network: UTC seconds since 1970, or 0 until the network has given it (or if the
+    // modem doesn't answer). Asks the modem each call, so call it when needed rather than in every loop()
+    unsigned long getTime();
     void begin(const char* _pin = 0);
     void begin(const char* _pin, const char* _apn);
     void begin(const char* _pin, const char* _apn, const char* _username, const char* _password);

@@ -48,6 +48,13 @@ String DashioLTE::getDeviceID() {
     return "IMEI:" + modem.getIMEI();
 }
 
+static const unsigned long DASH_MIN_VALID_TIME = 1700000000; // Before this (2023-11-14): the modem's clock isn't set yet
+
+unsigned long DashioLTE::getTime() {
+    unsigned long networkTime = nbAccess.getTime();
+    return (networkTime >= DASH_MIN_VALID_TIME) ? networkTime : 0;
+}
+
 int DashioLTE::getSignalStrength() {
     String signalStrength = scannerNetworks.getSignalStrength();
     return signalStrength.toInt();

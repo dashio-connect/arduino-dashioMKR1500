@@ -33,6 +33,7 @@ For previous releases, please refer to <a href="https://github.com/dashio-connec
 
 ### 1.2.2 (unreleased)
 
+- Added *DashLTE::getTime()*: the time from the LTE network (UTC seconds since 1970), or 0 until the network has given it. The software guide shows when a sketch needs it; time graph points don't.
 - The **Dash** app sees a changed layout without the sketch raising its layout revision (*CONFIG_REV*), which is now optional: the device identifies its layout by a hash of it (**Dashio** 1.3.0). Software guide updated.
 - From **Dashio** 1.3.0: numbers are sent with 5 significant digits, the same on every board; time graph points are in UTC; *addTableRowColMessage()* updates one cell of a table; with *printMessages* on, passwords in the app's setup messages show as \*\*\*\*.
 - Requires **Dashio** 1.3.0 or later.
