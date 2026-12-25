@@ -1,6 +1,6 @@
 #if defined ARDUINO_SAMD_MKRNB1500
 
-#include "dashiomkr1500.h"
+#include "DashioMKR1500.h"
 
 #define MQTT_BUFFER_SIZE 2048
 #define INCOMING_MQTT_BUFFER_SIZE 512
@@ -348,6 +348,9 @@ bool DashioMQTT::checkConnection() {
 }
     
 void DashioMQTT::run() {
+    if (layoutUpload != nullptr) {
+        layoutUpload(this, nullptr); // A piece of the layout sent again if the server hasn't replied; store and forward
+    }
     if (mqttClient.connected()) {
         mqttClient.loop();
 
@@ -363,7 +366,9 @@ void DashioMQTT::run() {
                 Serial.println(data.getReceivedMessageForPrint(dashioDevice->getControlTypeStr(data.control)));
             }
 
-            if (passThrough) {
+            if (!passThrough && (layoutUpload != nullptr) && layoutUpload(this, &data)) {
+                // CFG DASH, or the server's reply to a piece of the layout
+            } else if (passThrough) {
                 if (processMQTTmessageCallback != nullptr) {
                     processMQTTmessageCallback(&data);
                 }

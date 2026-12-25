@@ -130,6 +130,18 @@ public:
     void setCallback(void (*processIncomingMessage)(MessageData *messageData));
     void begin();
     void end();
+    // New in 1.2.2. The layout goes to the Dash server in pieces it acknowledges, when the server asks for it (a store
+    // and forward device), so a layout of any size reaches it. Call in setup(), before begin()
+    void enableLayoutUpload();
+    // New in 1.2.2. Store and forward done by the library: at each login it asks the Dash server to hold the Dash
+    // app's commands while the device is away (STE SAF), and once the held commands have been to the incoming
+    // message callback (the server's SAF END, or 5 s without one) the status callback gets safEnded: send your
+    // controls' states then, so the server keeps them, and a device that connects now and then can disconnect.
+    // Includes enableLayoutUpload(). Call in setup(), before begin()
+    void enableStoreAndForward();
+    // For enableLayoutUpload() and enableStoreAndForward() (DashioLayoutUploadMKR1500.cpp): every received message
+    // goes to it first, and run() calls it with nullptr. Not for sketches
+    bool (*layoutUpload)(DashioMQTT *mqtt, MessageData *message) = nullptr;
 };
 
 # endif
