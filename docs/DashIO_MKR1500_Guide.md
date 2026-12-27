@@ -321,7 +321,7 @@ void loop() {
 
 <p><strong>New in 1.2.2.</strong> A device that's only on the <strong>Dash</strong> server now and then (to save power, or over a costly connection) can still be controlled from the app while it's away: the server holds the app's commands, sends them when the device next connects, and keeps the device's last states for the app to show. Store and forward is on for a device when its layout's provisioning setup includes <strong>SAF</strong> (set when you export the layout from the <strong>Dash</strong> app) and "Message Store &amp; Forward" is turned on for the device in your Dash account. The library can do its side for you:</p>
 
-<div><pre><code class="language-none">mqtt_con.enableStoreAndForward(); // In setup(), before <code>lte.begin()</code>
+<div><pre><code class="language-none">mqtt_con.enableStoreAndForward(); // In setup(), before lte.begin()
 </code></pre></div>
 
 <p>At each login the device asks the server to hold its commands. The server then sends the held commands (as ordinary messages to your incoming message callback), followed by <code>SAF END</code>. When they're done, the status callback gets <code>safEnded</code>:</p>
